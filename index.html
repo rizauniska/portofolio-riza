@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riza | Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --ink:#1C1C1A;
+    --muted:#6B6B66;
+    --line:#E4E2DC;
+    --accent:#1F5F5B;
+    --accent-soft:#E7EFEE;
+    --amber:#C97B3D;
+    --bg-color: #fff;
+    --snd-bg-color: #d5fdf9;
+    --text-color: #000;
+    --main-color: #007f73;
+  }
+  *{box-sizing:border-box;}
+  html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+  }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+  }
+  section{
+    scroll-margin-top:90px;
+  }
+  .font-display{ font-family:'Space Grotesk',sans-serif; }
+  .font-mono{ font-family:'JetBrains Mono',monospace; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+  }
+  .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
+
+  .section-line{ border-top:1px solid var(--line); }
+
+  .skill-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78rem;
+    border:1px solid var(--line);
+    padding:.45rem .8rem;
+    border-radius:.4rem;
+    color:var(--ink);
+    background:#fff;
+    transition:.2s;
+  }
+  .skill-tag:hover{ border-color:var(--accent); color:var(--accent); }
+
+  .project-card{
+    border:1px solid var(--line);
+    background:#fff;
+    transition:.25s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px -10px rgba(28,28,26,.12);
+    border-color:var(--accent);
+  }
+
+  .nav-link{ position:relative; color:var(--muted); }
+  .nav-link:hover{ color:var(--ink); }
+
+  .photo-frame{
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    /* border:1px solid var(--line); */
+    background:#fff;
+    padding:.5rem;
+    margin:0 auto;
+  }
+  .photo-frame img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    filter:grayscale(8%);
+    box-shadow: 0 0 25px var(--muted);
+    cursor: pointer;
+    animation:float 2.4s ease-in-out infinite;
+    transition: 0.4s ease;
+  }
+  .photo-frame:hover img{
+    /* animation:float 2.4s ease-in-out infinite; */
+    box-shadow: 0 0 25px var(--muted),
+                0 0 35px var(--muted),
+                0 0 45px var(--muted);
+    
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+
+  .btn-primary{
+    background:var(--ink);
+    color:#fff;
+    transition:.2s;
+  }
+  .btn-primary:hover{ background:var(--accent); }
+
+  .btn-ghost{
+    border:1px solid var(--ink);
+    color:var(--ink);
+    transition:.2s;
+  }
+  .btn-ghost:hover{ background:var(--ink); color:#fff; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-[var(--bg)]/80 section-line">
+  <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#home" class="font-display font-semibold text-lg">Riza<span style="color:var(--accent)">.</span></a>
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#about" class="nav-link">Tentang</a>
+      <a href="#skills" class="nav-link">Skill</a>
+      <a href="#projects" class="nav-link">Project</a>
+      <a href="#contact" class="nav-link">Kontak</a>
+    </nav>
+    <a href="#contact" class="btn-primary text-sm font-medium px-4 py-2 rounded-md">Hubungi Saya</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="max-w-5xl mx-auto px-6 pt-36 pb-24 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Tersedia untuk project baru</span>
+    <h1 class="font-display text-4xl md:text-5xl font-semibold mt-5 leading-tight">
+      Riza, membangun sistem<br> yang benar-benar dipakai.
+    </h1>
+    <p class="mt-5 text-base md:text-lg" style="color:var(--muted)">
+      Junior Web Developer yang fokus membuat aplikasi praktis untuk kebutuhan nyata —
+      mulai dari sistem manajemen data klinik sampai tools internal yang mempermudah kerja harian.
+    </p>
+    <div class="mt-8 flex gap-4">
+      <a href="#projects" class="btn-primary px-5 py-3 rounded-md text-sm font-medium">Lihat Project</a>
+      <a href="#contact" class="btn-ghost px-5 py-3 rounded-md text-sm font-medium">Hubungi Saya</a>
+    </div>
+  </div>
+  <div class="photo-frame">
+    <!-- GANTI src di bawah dengan foto asli kamu -->
+    <img src="assets/img/foto-profil.jpg" alt="Foto Riza">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-line">
+  <div class="max-w-5xl mx-auto px-6 py-20 grid md:grid-cols-[1fr_2fr] gap-10">
+    <span class="eyebrow"><span class="dot"></span>Tentang</span>
+    <div>
+      <p class="text-lg leading-relaxed">
+        Saya belajar dan berkembang sebagai web developer dengan terjun langsung ke project nyata —
+        salah satunya membangun aplikasi manajemen data pasien untuk klinik, lengkap dengan
+        sistem login, dropdown wilayah otomatis, dan migrasi data lama dari ribuan baris Excel.
+      </p>
+      <p class="mt-4 leading-relaxed" style="color:var(--muted)">
+        Saya senang menyelesaikan masalah teknis yang konkret: dari merapikan bug pada komponen UI,
+        menormalkan data lama yang berantakan, sampai memproses gambar hasil scan dengan Python.
+        Saat ini saya fokus memperdalam Laravel dan praktik pengembangan web modern.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-line">
+  <div class="max-w-5xl mx-auto px-6 py-20">
+    <span class="eyebrow"><span class="dot"></span>Skill & Tools</span>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <span class="skill-tag">PHP</span>
+      <span class="skill-tag">Laravel</span>
+      <span class="skill-tag">MySQL</span>
+      <span class="skill-tag">HTML / CSS</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">Tailwind CSS</span>
+      <span class="skill-tag">Python (OpenCV)</span>
+      <span class="skill-tag">Git & GitHub</span>
+      <span class="skill-tag">VS Code</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section-line">
+  <div class="max-w-5xl mx-auto px-6 py-20">
+    <span class="eyebrow"><span class="dot"></span>Project Pilihan</span>
+
+    <!-- Featured project -->
+    <div class="project-card rounded-2xl mt-8 grid md:grid-cols-2 overflow-hidden">
+      <div class="aspect-[4/3] bg-[var(--accent-soft)] flex items-center justify-center">
+        <!-- GANTI src dengan screenshot aplikasi klinik kamu -->
+        <img src="assets/img/screenshot-klinik.jpg" alt="Screenshot Sistem Klinik" class="w-full h-full object-cover">
+      </div>
+      <div class="p-8 flex flex-col justify-center">
+        <span class="font-mono text-xs" style="color:var(--accent)">FEATURED</span>
+        <h3 class="font-display text-2xl font-semibold mt-2">Sistem Manajemen Data Klinik</h3>
+        <p class="mt-3 text-sm leading-relaxed" style="color:var(--muted)">
+          Aplikasi berbasis Laravel untuk Klinik Millennia: CRUD data pasien, dropdown wilayah
+          provinsi/kota bertingkat, sistem login, serta migrasi data pasien lama dari dataset
+          Excel berskala besar ke struktur database baru.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="font-mono text-xs px-2 py-1 rounded" style="background:var(--accent-soft);color:var(--accent)">Laravel</span>
+          <span class="font-mono text-xs px-2 py-1 rounded" style="background:var(--accent-soft);color:var(--accent)">MySQL</span>
+          <span class="font-mono text-xs px-2 py-1 rounded" style="background:var(--accent-soft);color:var(--accent)">Choices.js</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other projects -->
+    <div class="grid md:grid-cols-2 gap-6 mt-6">
+      <div class="project-card rounded-2xl p-6">
+        <h4 class="font-display text-lg font-semibold">Surat Keterangan Berobat</h4>
+        <p class="mt-2 text-sm" style="color:var(--muted)">
+          Aplikasi HTML standalone untuk pembuatan surat keterangan berobat dengan
+          penyimpanan data yang lebih permanen dan andal.
+        </p>
+      </div>
+      <div class="project-card rounded-2xl p-6">
+        <h4 class="font-display text-lg font-semibold">Pembersihan Dokumen Scan</h4>
+        <p class="mt-2 text-sm" style="color:var(--muted)">
+          Pengolahan citra struk/dokumen hasil scan menggunakan Python dan OpenCV
+          untuk membersihkan noise dan meningkatkan keterbacaan.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-line">
+  <div class="max-w-5xl mx-auto px-6 py-24 text-center">
+    <span class="eyebrow justify-center"><span class="dot"></span>Kontak</span>
+    <h2 class="font-display text-3xl md:text-4xl font-semibold mt-4">Mari berkolaborasi</h2>
+    <p class="mt-3" style="color:var(--muted)">Terbuka untuk project, kerja sama, atau sekadar ngobrol soal teknologi.</p>
+    <div class="mt-8 flex justify-center gap-4 flex-wrap">
+      <a href="mailto:rizauniska@gmail.com" class="btn-primary px-6 py-3 rounded-md text-sm font-medium">Email Saya</a>
+      <a href="https://github.com/rizauniska" class="btn-ghost px-6 py-3 rounded-md text-sm font-medium">GitHub</a>
+      <a href="https://linkedin.com/in/rizamolen" class="btn-ghost px-6 py-3 rounded-md text-sm font-medium">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer class="section-line">
+  <div class="max-w-5xl mx-auto px-6 py-8 text-center text-xs font-mono" style="color:var(--muted)">
+    © 2026 Riza Maulana — Dibangun dengan HTML & Tailwind CSS
+  </div>
+</footer>
+
+</body>
+</html>
